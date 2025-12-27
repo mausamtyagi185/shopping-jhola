@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+		"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+		"http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/shopping_jhola?zeroDateTimeBehavior=convertToNull&amp;characterEncoding=UTF8</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.connection.pool_size">10</property>
+        <property name="show_sql">true</property>
+		<property name="format_sql">true</property>
+		
+    <!-- =================mapping classes======================== -->
+
+		<mapping class="com.ivtr.sj.admin.bean.Category" />
+      	<mapping class="com.ivtr.sj.admin.bean.SubCategory" />
+      	<mapping class="com.ivtr.sj.admin.bean.CategoryItem" />
+      	
+    <!-- =================user classes======================== -->  	
+      	
+        <mapping class="com.ivtr.sj.login.bean.User" />
+        <mapping class="com.ivtr.sj.login.bean.UserDetails" />
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.3//EN"
+    "http://struts.apache.org/dtds/struts-2.3.dtd">
+
+<struts>		
+	<constant name="struts.devMode" value="true" />
+	<constant name="struts.multipart.maxSize" value="10485760"/>
+	<package name="default" namespace="/" extends="struts-default,json-default">
+	
+	<!-- ###############################(Custom Interceptors)############################## -->			     
+			
+	<interceptors>
+          <interceptor name="loginInterceptor" class="com.ivtr.sj.login.action.ValidateUserLoginInterceptorAction"/>
+          <interceptor-stack name="loginStack">
+                  <interceptor-ref name="loginInterceptor"/>
+                  <interceptor-ref name="defaultStack"/>
+          </interceptor-stack>
+	</interceptors>
+	     	
+	<!-- ################################## SHOPPING JHOLA ########################################## -->
+	
+		<action name="home" class="com.ivtr.sj.login.action.GetSavedUserInfoAction">
+			<result>home.jsp</result>
+		</action>
+	</package>
+	
+	<!-- ################################## USER ########################################## -->
+
+	<package name="user" namespace="/user" extends="struts-default,json-default">
+		<action name="registerUser" class="com.ivtr.sj.login.action.RegisterAction">
+		     <result type="json">
+		         <param name="excludeNullProperties">true</param>
+		     </result>
+		 </action>
+		 
+ 		 <action name="checkDuplicateEmail" class="com.ivtr.sj.login.action.CheckDuplicateEmail">
+ 		     <result type="json">
+ 		        <param name="excludeNullProperties">true</param>
+ 		        <param name="noCache">true</param>
+ 		   	 </result>
+ 		 </action>
+		 
+		 <action name="loginUser" class="com.ivtr.sj.login.action.LoginAction">
+		     <result name="user" type="chain">accountDetail</result>
+		     <result name="loginFail">error.jsp</result>
+		 </action>
+		 
+		 <action name="accountDetail" class="com.ivtr.sj.login.action.AccountDetailAction" method="getAccountInfo">
+		     <result name="success">my-account.jsp</result>
+		     <result name="failure">error.jsp</result>
+		 </action>
+	</package> 
+
+	<!-- ################################## SELLER ########################################## -->
+
+	<package name="seller" namespace="/seller" extends="struts-default,json-default">
+		<action name="SayWelcome">
+			<result>pages/welcome.jsp</result>
+		</action>
+	</package> 
+
+	<!-- ################################## ADMIN ########################################## -->
+
+	<package name="admin" namespace="/admin" extends="struts-default,json-default">
+	
+        <action name="manageCategory" class="com.ivtr.sj.admin.action.CategoryAction" method="getAllCategory">
+		     <result name="success">manage-category.jsp</result>
+		 </action>
+		 
+		 <action name="getSubCategoryListByCategory" class="com.ivtr.sj.admin.action.SubCategoryAction" method="retreiveSubCategoryListByCategory">
+		     <result type="json">
+		        <param name="excludeNullProperties">true</param>
+		        <param name="noCache">true</param>
+		     </result>
+		 </action>
+		 
+		 <action name="getCategoryItemListBySubCategory" class="com.ivtr.sj.admin.action.CategoryItemAction" method="retreiveCategoryItemListBySubCategory">
+		     <result type="json">
+		        <param name="excludeNullProperties">true</param>
+		        <param name="noCache">true</param>
+		     </result>
+		 </action>
+		 
+		 <action name="saveOrUpdateCateoryItem" class="com.ivtr.sj.admin.action.CategoryAction" method="saveOrUpdateCateoryItem">
+		     <result type="chain">manageCategory</result>
+		 </action>
+		 
+		 <action name="deleteCateoryItem" class="com.ivtr.sj.admin.action.CategoryAction" method="deleteCateoryItem">
+		     <result type="chain">manageCategory</result>
+		 </action>
+	   
+	</package>
+ 
+</struts>

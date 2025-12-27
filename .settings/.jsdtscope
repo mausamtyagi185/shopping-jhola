@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry excluding="admin/bower_components/bootstrap/grunt/bs-lessdoc-parser.js|admin/bower_components/bootstrap/grunt/bs-raw-files-generator.js|admin/bower_components/datatables/media/js/dataTables.bootstrap.js|admin/bower_components/datatables/media/js/dataTables.bootstrap.min.js|admin/bower_components/datatables/media/js/dataTables.foundation.js|admin/bower_components/datatables/media/js/dataTables.foundation.min.js|admin/bower_components/datatables/media/js/jquery.dataTables.js|admin/bower_components/datatables/media/js/jquery.dataTables.min.js|admin/bower_components/datatables/media/js/jquery.js|admin/bower_components/holderjs/holder.js|admin/bower_components/holderjs/src/polyfills.js|admin/bower_components/jquery/dist/jquery.min.js|admin/bower_components/jquery/src/intro.js|admin/bower_components/jquery/src/outro.js|admin/bower_components/raphael/raphael-min.js|admin/bower_components/raphael/raphael.js|js/jquery-price-slider.js|js/vendor/jquery-1.11.3.min.js|user/js/jquery-price-slider.js|user/js/vendor/jquery-1.11.3.min.js" kind="src" path="WebContent"/>
+	<classpathentry kind="con" path="org.eclipse.wst.jsdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="con" path="org.eclipse.wst.jsdt.launching.WebProject">
+		<attributes>
+			<attribute name="hide" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.wst.jsdt.launching.baseBrowserLibrary"/>
+	<classpathentry kind="output" path=""/>
+</classpath>
